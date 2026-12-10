@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing 3.0 Platform · Cheng Li</title>
+  <meta name="description" content="How Cheng Li led an enterprise billing redesign using deterministic state transitions and account-level concurrency.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./"><span class="logo" aria-hidden="true">CL</span><strong>Cheng Li</strong></a>
+      <nav aria-label="Primary">
+        <a href="./#projects">Projects</a>
+        <a href="resume.pdf">Résumé</a>
+        <a href="./#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container case-study">
+    <article aria-labelledby="case-title">
+      <div class="case-intro">
+        <p>FINYS · Senior Software Engineer</p>
+        <h1 id="case-title">Billing 3.0 Platform</h1>
+        <p>I led the architectural modernization of an enterprise insurance billing platform designed to support more than two million policies. I focused on how policy issuance updates financial state and how the platform processes independent accounts in parallel.</p>
+      </div>
+      <dl class="case-metrics">
+        <div class="card"><dt>12× throughput</dt><dd>Benchmark for 100,000 operations, from about six hours to 30 minutes.</dd></div>
+        <div class="card"><dt>~200,000 fewer accesses</dt><dd>Database lock-table accesses eliminated per 100,000 operations.</dd></div>
+        <div class="card"><dt>2M+ policies</dt><dd>Design target for the enterprise billing platform.</dd></div>
+      </dl>
+
+      <section aria-labelledby="problem">
+        <h2 id="problem">Why issuance needed a new design</h2>
+        <p>The previous workflow relied on recalculating billing state during issuance. At high volumes, that repeated work limited throughput. Concurrent activity on the same account also had to preserve financial consistency, so simply increasing parallelism would leave the hardest correctness constraint unresolved.</p>
+      </section>
+
+      <section aria-labelledby="architecture">
+        <h2 id="architecture">Persist state and serialize by account</h2>
+        <p>I led the shift to deterministic state transitions. Issuance advances persisted billing state through defined transitions, which removes repeated recalculation from the issuance path. That gives engineers an explicit state model for reasoning about how each operation changes an account.</p>
+        <p>I redesigned concurrency control around Dapr Actors keyed by account. Work for the same account is serialized, while independent accounts can proceed in parallel. The account boundary matches the consistency requirement and removes the database lock-table accesses previously used to coordinate that work. Throughput still depends on workload distribution because activity concentrated on one account remains serialized.</p>
+        <figure>
+          <ol class="processing-steps">
+            <li class="card"><strong>Route by account</strong><span>Send the billing operation to the actor for that account.</span></li>
+            <li class="card"><strong>Apply the transition</strong><span>Serialize work for the account and apply the billing rule to its current state.</span></li>
+            <li class="card"><strong>Persist billing state</strong><span>Save the resulting state for subsequent operations.</span></li>
+          </ol>
+          <figcaption>Conceptual flow for a single account. Different accounts can run through the same flow concurrently.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="delivery">
+        <h2 id="delivery">Service contracts and compatibility</h2>
+        <p>My work also included defining billing domain models, service boundaries, API contracts, and event-driven workflows. Backward compatibility across more than 20 enterprise clients was a design constraint. I set the direction for how new billing services would interact with existing integrations while the implementation changed underneath them.</p>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Measured results</h2>
+        <p>The time for 100,000 operations fell from roughly six hours to 30 minutes in a benchmark, equivalent to 12× throughput for that workload. The account-level concurrency redesign eliminated roughly 200,000 database lock-table accesses per 100,000 operations while preserving consistency for concurrent activity on the same account.</p>
+      </section>
+      <a class="btn" href="./#projects">Back to professional work</a>
+    </article>
+  </main>
+</body>
+</html>
