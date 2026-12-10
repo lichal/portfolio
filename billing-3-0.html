@@ -5,32 +5,46 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Billing 3.0 Platform · Cheng Li</title>
   <meta name="description" content="How Cheng Li led an enterprise billing redesign using deterministic state transitions and account-level concurrency.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="portfolio-refresh.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header>
     <div class="container nav">
-      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">CL</span><strong>Cheng Li</strong></a>
+      <a class="brand" href="index.html">Cheng Li</a>
       <nav aria-label="Primary">
-        <a href="index.html#projects">Work</a>
+        <a href="index.html#projects">Selected Work</a>
         <a href="resume.pdf">Résumé</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
-  <main class="container case-study">
+  <main id="main" tabindex="-1" class="container case-study">
     <article aria-labelledby="case-title">
-      <div class="case-intro">
-        <p>FINYS · Senior Software Engineer</p>
-        <h1 id="case-title">Billing 3.0 Platform</h1>
-        <p>I led the architectural modernization of an enterprise insurance billing platform designed to support more than two million policies. I focused on how policy issuance updates financial state and how the platform processes independent accounts in parallel.</p>
+      <div class="case-lead">
+        <div class="case-intro">
+          <p class="eyebrow">FINYS · Senior Software Engineer</p>
+          <h1 id="case-title">Billing 3.0 Platform</h1>
+          <p>I led the architectural modernization of an enterprise insurance billing platform designed to support more than two million policies. I focused on how policy issuance updates financial state and how the platform processes independent accounts in parallel.</p>
+        </div>
+        <figure class="benchmark">
+          <figcaption class="benchmark-label">
+            <span>Runtime benchmark</span>
+            <span>100,000 operations</span>
+          </figcaption>
+          <div class="benchmark-result"><strong>12×</strong> <span>benchmark throughput</span></div>
+          <dl class="benchmark-bars">
+            <div>
+              <dt>Before</dt><dd>≈6 hours<span class="bar-track" aria-hidden="true"><span class="bar before"></span></span></dd>
+            </div>
+            <div>
+              <dt>After</dt><dd>30 minutes<span class="bar-track" aria-hidden="true"><span class="bar after"></span></span></dd>
+            </div>
+          </dl>
+        </figure>
       </div>
       <dl class="case-metrics">
-        <div class="card"><dt>12× throughput</dt><dd>Benchmark for 100,000 operations, from about six hours to 30 minutes.</dd></div>
         <div class="card"><dt>~200,000 fewer accesses</dt><dd>Database lock-table accesses eliminated per 100,000 operations.</dd></div>
         <div class="card"><dt>2M+ policies</dt><dd>Design target for the enterprise billing platform.</dd></div>
       </dl>
@@ -63,8 +77,22 @@
         <h2 id="results">Measured results</h2>
         <p>The time for 100,000 operations fell from roughly six hours to 30 minutes in a benchmark, equivalent to 12× throughput for that workload. The account-level concurrency redesign eliminated roughly 200,000 database lock-table accesses per 100,000 operations while preserving consistency for concurrent activity on the same account.</p>
       </section>
-      <a class="btn" href="index.html#projects">Back to selected engineering work</a>
+      <nav class="case-nav" aria-label="Case studies">
+        <a class="btn" href="index.html#projects">← Selected Work</a>
+        <a class="btn" href="billing-migration.html">Billing 2.0 migration →</a>
+      </nav>
     </article>
   </main>
+  <footer id="contact">
+    <div class="container footer-inner">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:cheng.li.dev@gmail.com">Email</a></li>
+        <li><a href="https://github.com/lichal">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/chengli-0/">LinkedIn</a></li>
+        <li><a href="resume.pdf">Résumé</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>

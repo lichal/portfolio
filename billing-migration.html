@@ -5,29 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Billing 2.0 Migration Framework · Cheng Li</title>
   <meta name="description" content="How Cheng Li built and scaled a reusable framework for migrating legacy insurance billing history.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="portfolio-refresh.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <header>
     <div class="container nav">
-      <a class="brand" href="index.html"><span class="logo" aria-hidden="true">CL</span><strong>Cheng Li</strong></a>
+      <a class="brand" href="index.html">Cheng Li</a>
       <nav aria-label="Primary">
-        <a href="index.html#projects">Work</a>
+        <a href="index.html#projects">Selected Work</a>
         <a href="resume.pdf">Résumé</a>
-        <a href="index.html#contact">Contact</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
-  <main class="container case-study">
+  <main id="main" tabindex="-1" class="container case-study">
     <article aria-labelledby="case-title">
-      <div class="case-intro">
-        <p>FINYS · Billing platform modernization</p>
-        <h1 id="case-title">Billing 2.0 Migration Framework</h1>
-        <p>I designed and built a reusable framework that moved legacy insurance billing data into a standardized platform. It supported incremental migrations across different policy systems while preserving financial integrity.</p>
+      <div class="case-lead">
+        <div class="case-intro">
+          <p class="eyebrow">FINYS · Billing platform modernization</p>
+          <h1 id="case-title">Billing 2.0 Migration Framework</h1>
+          <p>I designed and built a reusable framework that moved legacy insurance billing data into a standardized platform. It supported incremental migrations across different policy systems while preserving financial integrity.</p>
+        </div>
+        <div class="conversion">
+          <p class="eyebrow">Two-million-policy conversion</p>
+          <p class="conversion-result">4–5 <span aria-hidden="true">→</span><span class="sr-only"> weekends to </span> 1<span class="sr-only"> weekend</span></p>
+          <p class="conversion-unit" aria-hidden="true">weekends</p>
+        </div>
       </div>
       <dl class="case-metrics">
         <div class="card"><dt>15+ years</dt><dd>Legacy billing history supported by the framework.</dd></div>
@@ -49,8 +54,22 @@
         <h2 id="results">Fit a two-million-policy conversion into one weekend</h2>
         <p>The redesigned platform cut runtime by 40% in a benchmark. For a client with two million policies, the team consolidated the conversion from four to five weekends into one.</p>
       </section>
-      <a class="btn" href="index.html#projects">Back to selected engineering work</a>
+      <nav class="case-nav" aria-label="Case studies">
+        <a class="btn" href="index.html#projects">← Selected Work</a>
+        <a class="btn" href="billing-3-0.html">Billing 3.0 →</a>
+      </nav>
     </article>
   </main>
+  <footer id="contact">
+    <div class="container footer-inner">
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:cheng.li.dev@gmail.com">Email</a></li>
+        <li><a href="https://github.com/lichal">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/chengli-0/">LinkedIn</a></li>
+        <li><a href="resume.pdf">Résumé</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
