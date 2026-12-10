@@ -222,6 +222,29 @@ nav a:hover, .brand:hover { text-decoration: underline; }
 .migration-copy { padding-block: clamp(21px, 3vw, 39px); }
 .migration h3 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); line-height: 1.02; }
 
+.leadership { padding-block: 15px clamp(36px, 5vw, 70px); }
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 34px);
+}
+.leadership-grid article {
+  padding-top: 16px;
+  border-top: 2px solid var(--warm);
+}
+.leadership-grid h3 {
+  max-width: 28ch;
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 2.2vw, 1.8rem);
+  line-height: 1.15;
+  letter-spacing: -.025em;
+}
+.leadership-grid p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--muted);
+}
+
 footer { background: var(--card); }
 .footer-inner {
   display: flex;
@@ -291,6 +314,7 @@ footer { background: var(--card); }
 @media (max-width: 760px) {
   .hero, .feature, .migration, .case-lead { grid-template-columns: minmax(0, 1fr); }
   .hero { gap: 17px; }
+  .leadership-grid { grid-template-columns: minmax(0, 1fr); }
   .feature {
     grid-template-areas: 'title' 'chart' 'copy';
     grid-template-rows: auto;
