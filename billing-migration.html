@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Billing 2.0 Migration Framework · Cheng Li</title>
+  <meta name="description" content="How Cheng Li built and scaled a reusable framework for migrating legacy insurance billing history.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./"><span class="logo" aria-hidden="true">CL</span><strong>Cheng Li</strong></a>
+      <nav aria-label="Primary">
+        <a href="./#projects">Work</a>
+        <a href="resume.pdf">Résumé</a>
+        <a href="./#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container case-study">
+    <article aria-labelledby="case-title">
+      <div class="case-intro">
+        <p>FINYS · Billing platform modernization</p>
+        <h1 id="case-title">Billing 2.0 Migration Framework</h1>
+        <p>I designed and built a reusable framework that moved legacy insurance billing data into a standardized platform. It supported incremental migrations across different policy systems while preserving financial integrity.</p>
+      </div>
+      <dl class="case-metrics">
+        <div class="card"><dt>15+ years</dt><dd>Legacy billing history supported by the framework.</dd></div>
+        <div class="card"><dt>10M+ transactions</dt><dd>Transaction replays supported by the framework.</dd></div>
+        <div class="card"><dt>40% lower runtime</dt><dd>Measured in a migration benchmark after the redesign.</dd></div>
+      </dl>
+
+      <section aria-labelledby="framework">
+        <h2 id="framework">Make migration reusable across policy systems</h2>
+        <p>Legacy policy systems stored billing data in different formats. I designed the framework to translate those records into a standardized billing model and replay historical transactions. That gave the team a way to modernize billing incrementally while carrying account history forward.</p>
+      </section>
+
+      <section aria-labelledby="performance">
+        <h2 id="performance">Commit by account and parallelize the conversion</h2>
+        <p>I reworked the platform to commit each account’s changes atomically, so a failure would roll back that account’s changes together. I also optimized data access and directed the work to parallelize the conversion.</p>
+      </section>
+
+      <section aria-labelledby="results">
+        <h2 id="results">Fit a two-million-policy conversion into one weekend</h2>
+        <p>The redesigned platform cut runtime by 40% in a benchmark. For a client with two million policies, the team consolidated the conversion from four to five weekends into one.</p>
+      </section>
+      <a class="btn" href="./#projects">Back to selected engineering work</a>
+    </article>
+  </main>
+</body>
+</html>
